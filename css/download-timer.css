@@ -1,0 +1,248 @@
+/* Download Timer Modal */
+.download-timer-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.download-timer-modal.show {
+    display: flex;
+}
+
+.download-timer-content {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    padding: 3rem;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    animation: slideInDown 0.3s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.timer-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.timer-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.timer-message {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.timer-display {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 2rem;
+}
+
+.timer-circle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.timer-circle svg {
+    transform: rotate(-90deg);
+}
+
+.timer-circle-bg {
+    fill: none;
+    stroke: var(--bg-tertiary);
+    stroke-width: 8;
+}
+
+.timer-circle-progress {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+}
+
+.timer-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.timer-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.preparing-download {
+    display: none;
+    margin-top: 1rem;
+}
+
+.preparing-download.show {
+    display: block;
+}
+
+.preparing-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.preparing-text {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.timer-cancel-btn {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1rem;
+}
+
+.timer-cancel-btn:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+}
+
+.paper-info-display {
+    background: var(--bg-secondary);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+}
+
+.paper-info-display h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.paper-info-display p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0.25rem 0;
+}
+
+/* Ad Container */
+.timer-ad-container {
+    min-height: 100px;
+    max-height: 250px;
+    margin: 1.5rem 0;
+    padding: 0.5rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.timer-ad-container ins {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.timer-ad-container ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .download-timer-content {
+        padding: 2rem;
+    }
+    
+    .timer-icon {
+        font-size: 3rem;
+    }
+    
+    .timer-title {
+        font-size: 1.5rem;
+    }
+    
+    .timer-display {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .timer-number {
+        font-size: 2.5rem;
+    }
+    
+    .timer-ad-container {
+        min-height: 80px;
+        max-height: 200px;
+        margin: 1rem 0;
+    }
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .download-timer-modal {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="dark"] .paper-info-display {
+    background: var(--bg-tertiary);
+}
+
